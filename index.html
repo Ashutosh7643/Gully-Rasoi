@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gully Rasoi — Authentic Indian Flavours, Served with Tradition</title>
+<meta name="description" content="Gully Rasoi — a cinematic Indian dining experience blending the soul of the street with the elegance of fine dining.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Jost:wght@300;400;500;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animation.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<!-- ===================== PRELOADER ===================== -->
+<div id="preloader">
+  <div class="preloader-inner">
+    <svg class="preloader-mandala" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="52" class="pm-ring pm-ring-1"/>
+      <circle cx="60" cy="60" r="38" class="pm-ring pm-ring-2"/>
+      <circle cx="60" cy="60" r="24" class="pm-ring pm-ring-3"/>
+      <g class="pm-petals">
+        <path d="M60 8 L66 30 L60 40 L54 30 Z"/>
+        <path d="M60 8 L66 30 L60 40 L54 30 Z" transform="rotate(45 60 60)"/>
+        <path d="M60 8 L66 30 L60 40 L54 30 Z" transform="rotate(90 60 60)"/>
+        <path d="M60 8 L66 30 L60 40 L54 30 Z" transform="rotate(135 60 60)"/>
+        <path d="M60 8 L66 30 L60 40 L54 30 Z" transform="rotate(180 60 60)"/>
+        <path d="M60 8 L66 30 L60 40 L54 30 Z" transform="rotate(225 60 60)"/>
+        <path d="M60 8 L66 30 L60 40 L54 30 Z" transform="rotate(270 60 60)"/>
+        <path d="M60 8 L66 30 L60 40 L54 30 Z" transform="rotate(315 60 60)"/>
+      </g>
+    </svg>
+    <p class="preloader-word">गली<span>&nbsp;रसोई</span></p>
+    <div class="preloader-bar"><span id="preloaderProgress"></span></div>
+  </div>
+</div>
+
+<!-- ===================== SCROLL PROGRESS ===================== -->
+<div id="scrollProgress"></div>
+
+<!-- ===================== NAVIGATION ===================== -->
+<header id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="logo" aria-label="Gully Rasoi Home">
+      <span class="logo-mark">
+        <svg viewBox="0 0 40 40"><path d="M20 4c-2 6-9 9-9 18a9 9 0 0018 0c0-9-7-12-9-18z"/></svg>
+      </span>
+      <span class="logo-text">Gully <em>Rasoi</em></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link active" data-section="home">Home</a>
+      <a href="#menu" class="nav-link" data-section="menu">Menu</a>
+      <a href="#about" class="nav-link" data-section="about">About</a>
+      <a href="#gallery" class="nav-link" data-section="gallery">Gallery</a>
+      <a href="#events" class="nav-link" data-section="events">Events</a>
+      <a href="#reservation" class="nav-link" data-section="reservation">Reservation</a>
+      <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+    </nav>
+    <a href="#reservation" class="btn btn-gold btn-small nav-cta">Reserve a Table</a>
+    <button id="navToggle" class="nav-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section id="home" class="hero">
+  <canvas id="emberCanvas"></canvas>
+  <div class="hero-gradient"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <p class="eyebrow reveal-up" data-scribble>from the gullies of india</p>
+    <h1 class="hero-title" id="heroTitle" aria-label="Gully Rasoi"></h1>
+    <p class="hero-subtitle reveal-up" data-delay="2">Experience the taste of India's streets, plated with the elegance of a Michelin table.</p>
+    <div class="hero-actions reveal-up" data-delay="3">
+      <a href="#menu" class="btn btn-saffron ripple">Explore Menu</a>
+      <a href="#reservation" class="btn btn-outline ripple">Reserve Your Table</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"><i></i></div>
+  </div>
+</section>
+
+<!-- ===================== SIGNATURE DISHES ===================== -->
+<section class="section signature-dishes">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <p class="eyebrow" data-scribble>the icons</p>
+      <h2 class="section-title">Signature Indian Dishes</h2>
+      <p class="section-sub">Recipes carried across generations, from tandoor to table.</p>
+    </div>
+    <div class="dish-scroller" id="signatureScroller"></div>
+  </div>
+</section>
+
+<!-- ===================== POPULAR STREET FOOD ===================== -->
+<section class="section street-food alt-bg">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <p class="eyebrow" data-scribble>chaat corner</p>
+      <h2 class="section-title">Popular Street Food</h2>
+      <p class="section-sub">The chaos, the crunch, the tang — straight off the Mumbai gully.</p>
+    </div>
+    <div class="grid dish-grid" id="streetFoodGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== FULL MENU ===================== -->
+<section id="menu" class="section full-menu">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <p class="eyebrow" data-scribble>our menu</p>
+      <h2 class="section-title">A Menu Worth Wandering</h2>
+      <p class="section-sub">Seven neighbourhoods of flavour, one kitchen.</p>
+    </div>
+    <div class="menu-tabs" id="menuTabs"></div>
+    <div class="grid dish-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== CHEF'S SPECIALS ===================== -->
+<section class="section chef-specials alt-bg">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <p class="eyebrow" data-scribble>chef's table</p>
+      <h2 class="section-title">Chef's Specials</h2>
+      <p class="section-sub">Dishes our Executive Chef will not let leave the pass without tasting first.</p>
+    </div>
+    <div class="grid dish-grid" id="chefGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== WHY CHOOSE US ===================== -->
+<section class="section why-us">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <p class="eyebrow" data-scribble>why gully rasoi</p>
+      <h2 class="section-title">Why Diners Keep Returning</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal-up">
+        <div class="why-icon">🔥</div>
+        <h3>Live Tandoor</h3>
+        <p>Every kebab and roti is fired in an open clay tandoor, visible from your table.</p>
+      </div>
+      <div class="why-card reveal-up" data-delay="1">
+        <div class="why-icon">🌶️</div>
+        <h3>Ground-Fresh Spice</h3>
+        <p>Our masalas are roasted and stone-ground each morning — never pre-mixed.</p>
+      </div>
+      <div class="why-card reveal-up" data-delay="2">
+        <div class="why-icon">👨‍🍳</div>
+        <h3>Regional Chefs</h3>
+        <p>Cooks trained in Amritsar, Chennai, Hyderabad and Kolkata, each guarding their own kitchen.</p>
+      </div>
+      <div class="why-card reveal-up" data-delay="3">
+        <div class="why-icon">🪔</div>
+        <h3>Street Soul, Fine Service</h3>
+        <p>The energy of a Mumbai gully, served with the grace of a five-star dining room.</p>
+      </div>
+    </div>
+    <div class="counters">
+      <div class="counter-item reveal-up">
+        <span class="counter-num" data-target="12" data-suffix="+">0</span>
+        <span class="counter-label">Years of Legacy</span>
+      </div>
+      <div class="counter-item reveal-up" data-delay="1">
+        <span class="counter-num" data-target="65" data-suffix="+">0</span>
+        <span class="counter-label">Signature Dishes</span>
+      </div>
+      <div class="counter-item reveal-up" data-delay="2">
+        <span class="counter-num" data-target="25000" data-suffix="+">0</span>
+        <span class="counter-label">Happy Diners</span>
+      </div>
+      <div class="counter-item reveal-up" data-delay="3">
+        <span class="counter-num" data-target="8" data-suffix="">0</span>
+        <span class="counter-label">Culinary Awards</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about" class="section about alt-bg">
+  <div class="container about-grid">
+    <div class="about-visual reveal-up">
+      <div class="about-frame">
+        <img src="images/about_heritage.png" alt="Our Heritage - Ramesh Uncle's original food cart in Byculla" class="about-illustration" style="width: 300px; height: 360px; object-fit: cover;">
+        <span class="about-badge">Est. 2014</span>
+      </div>
+    </div>
+    <div class="about-copy">
+      <p class="eyebrow" data-scribble>our story</p>
+      <h2 class="section-title">Born on a Mumbai Street Corner</h2>
+      <p>Gully Rasoi began as a single cart at the mouth of a Byculla lane, where our founder Ramesh Uncle sold pav bhaji to mill workers at dawn. Twelve years on, the cart is gone but the recipe book never changed hands.</p>
+      <p>Every dish on our menu is traced back to a home kitchen, a family, a neighbourhood — Amritsar's dhabas, Chennai's udupi hotels, Kolkata's paras. We simply give them a table worth sitting at.</p>
+      <div class="about-mission">
+        <h4>Our Mission</h4>
+        <p>To keep India's street food traditions alive by serving them with the respect, ingredients and craft usually reserved for fine dining.</p>
+      </div>
+      <div class="about-chef">
+        <h4>Meet Our Chef</h4>
+        <p><strong>Chef Aarav Deshmukh</strong> — 18 years across Delhi's Bukhara and Mumbai's Trishna, now leading our tandoor and curry kitchens.</p>
+      </div>
+      <div class="about-awards">
+        <span class="award-chip">🏆 Times Food Award 2023</span>
+        <span class="award-chip">🏆 Best New Restaurant — Condé Nast 2021</span>
+        <span class="award-chip">🏆 Chef of the Year — Aarav Deshmukh, 2022</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GALLERY ===================== -->
+<section id="gallery" class="section gallery">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <p class="eyebrow" data-scribble>inside gully rasoi</p>
+      <h2 class="section-title">Gallery</h2>
+      <p class="section-sub">Dishes, fire, and the faces behind them.</p>
+    </div>
+    <div class="masonry" id="galleryGrid"></div>
+  </div>
+</section>
+
+<div id="lightbox" class="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous">&#8249;</button>
+  <div class="lightbox-content" id="lightboxContent"></div>
+  <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next">&#8250;</button>
+</div>
+
+<!-- ===================== EVENTS ===================== -->
+<section id="events" class="section events alt-bg">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <p class="eyebrow" data-scribble>what's on</p>
+      <h2 class="section-title">Upcoming Food Festivals & Events</h2>
+    </div>
+    <div class="grid events-grid" id="eventsGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="section testimonials">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <p class="eyebrow" data-scribble>guest book</p>
+      <h2 class="section-title">What Our Guests Say</h2>
+    </div>
+    <div class="testimonial-track" id="testimonialTrack"></div>
+    <div class="testimonial-dots" id="testimonialDots"></div>
+
+    <!-- Sign Guest Book -->
+    <div class="guestbook-form-container reveal-up" style="margin-top: 40px; text-align: center;">
+      <button class="btn btn-outline btn-small guestbook-toggle" id="toggleGuestbookBtn" style="margin: 0 auto; display: inline-block;">Sign the Guest Book</button>
+      <form id="guestbookForm" class="guestbook-form hidden" style="max-width: 640px; margin: 30px auto 0; background: rgba(255,248,231,.03); border: 1px solid rgba(212,175,55,.15); border-radius: var(--radius); padding: 30px; backdrop-filter: blur(10px); text-align: left; display: none;">
+        <h3 style="font-family: var(--font-display); font-size: 1.3rem; margin: 0 0 24px; color: var(--gold);">Leave Your Review</h3>
+        <div class="form-row">
+          <div class="form-field">
+            <input type="text" id="gbName" required placeholder=" ">
+            <label for="gbName">Your Name</label>
+          </div>
+          <div class="form-field">
+            <input type="text" id="gbRole" required placeholder=" ">
+            <label for="gbRole">City / Location</label>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <select id="gbRating" required style="-webkit-appearance: none; -moz-appearance: none; appearance: none;">
+              <option value="5" selected>★★★★★ (5 Stars)</option>
+              <option value="4.5">★★★★½ (4.5 Stars)</option>
+              <option value="4">★★★★☆ (4 Stars)</option>
+              <option value="3">★★★☆☆ (3 Stars)</option>
+            </select>
+            <label for="gbRating" class="select-label">Rating</label>
+          </div>
+        </div>
+        <div class="form-field">
+          <textarea id="gbQuote" rows="3" required placeholder=" "></textarea>
+          <label for="gbQuote">Your Review</label>
+        </div>
+        <div style="text-align: center; margin-top: 10px;">
+          <button type="submit" class="btn btn-primary ripple" style="width: 100%; max-width: 200px;">Submit Review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RESERVATION ===================== -->
+<section id="reservation" class="section reservation alt-bg">
+  <canvas id="emberCanvas2"></canvas>
+  <div class="container reservation-grid">
+    <div class="reservation-copy reveal-up">
+      <p class="eyebrow" data-scribble>book a table</p>
+      <h2 class="section-title">Reserve Your Table</h2>
+      <p>Whether it's a quiet dinner for two or a family feast, we'll have the tandoor warm and waiting.</p>
+      <ul class="reservation-info">
+        <li>📍Vikash Nagar New Delhi</li>
+        <li>📞 +91 7643996877 </li>
+        <li>🕐 Open Daily, 12:00 PM – 11:30 PM</li>
+      </ul>
+    </div>
+    <form class="reservation-form reveal-up" id="reservationForm" data-delay="1" novalidate>
+      <div class="form-row">
+        <div class="form-field">
+          <input type="text" id="resName" name="resName" placeholder=" " required>
+          <label for="resName">Full Name</label>
+          <span class="field-error" id="err-resName"></span>
+        </div>
+        <div class="form-field">
+          <input type="tel" id="resPhone" name="resPhone" placeholder=" " required>
+          <label for="resPhone">Phone Number</label>
+          <span class="field-error" id="err-resPhone"></span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <input type="email" id="resEmail" name="resEmail" placeholder=" " required>
+          <label for="resEmail">Email</label>
+          <span class="field-error" id="err-resEmail"></span>
+        </div>
+        <div class="form-field">
+          <input type="number" id="resGuests" name="resGuests" placeholder=" " min="1" max="20" required>
+          <label for="resGuests">Guests</label>
+          <span class="field-error" id="err-resGuests"></span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <input type="date" id="resDate" name="resDate" placeholder=" " required>
+          <label for="resDate">Date</label>
+          <span class="field-error" id="err-resDate"></span>
+        </div>
+        <div class="form-field">
+          <input type="time" id="resTime" name="resTime" placeholder=" " required>
+          <label for="resTime">Time</label>
+          <span class="field-error" id="err-resTime"></span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <select id="resOccasion" name="resOccasion">
+            <option value="">Select an occasion</option>
+            <option>Birthday</option>
+            <option>Anniversary</option>
+            <option>Business Dinner</option>
+            <option>Family Gathering</option>
+            <option>Just Because</option>
+          </select>
+          <label class="select-label" for="resOccasion">Occasion</label>
+        </div>
+      </div>
+      <div class="form-field">
+        <textarea id="resNotes" name="resNotes" placeholder=" " rows="3"></textarea>
+        <label for="resNotes">Special Requests</label>
+      </div>
+      <button type="submit" class="btn btn-saffron ripple full-width">Confirm Reservation</button>
+    </form>
+  </div>
+</section>
+
+<div id="successPopup" class="success-popup">
+  <div class="success-card">
+    <div class="success-check">
+      <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" class="success-ring"/><path d="M14 27l7 7 17-17" class="success-tick"/></svg>
+    </div>
+    <h3>Table Reserved!</h3>
+    <p id="successMessage">We've saved your spot. A confirmation will reach your inbox shortly.</p>
+    <button class="btn btn-outline" id="successClose">Done</button>
+  </div>
+</div>
+
+<!-- ===================== NEWSLETTER ===================== -->
+<section class="section newsletter">
+  <div class="container newsletter-inner reveal-up">
+    <h2 class="section-title">Recipes, Festivals & First Invites</h2>
+    <p>Join our table list — no spam, just the good stuff.</p>
+    <form id="newsletterForm" class="newsletter-form">
+      <input type="email" id="newsEmail" placeholder="Your email address" required>
+      <button type="submit" class="btn btn-gold ripple">Subscribe</button>
+    </form>
+    <p class="newsletter-msg" id="newsletterMsg"></p>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact" class="section contact alt-bg">
+  <div class="container contact-grid">
+    <div class="contact-form-wrap reveal-up">
+      <p class="eyebrow" data-scribble>get in touch</p>
+      <h2 class="section-title">Contact Us</h2>
+      <form id="contactForm" class="contact-form" novalidate>
+        <div class="form-field">
+          <input type="text" id="conName" placeholder=" " required>
+          <label for="conName">Your Name</label>
+        </div>
+        <div class="form-field">
+          <input type="email" id="conEmail" placeholder=" " required>
+          <label for="conEmail">Your Email</label>
+        </div>
+        <div class="form-field">
+          <textarea id="conMessage" placeholder=" " rows="4" required></textarea>
+          <label for="conMessage">Message</label>
+        </div>
+        <button type="submit" class="btn btn-saffron ripple full-width">Send Message</button>
+        <p class="newsletter-msg" id="contactMsg"></p>
+      </form>
+    </div>
+    <div class="contact-details reveal-up" data-delay="1">
+      <div class="map-placeholder">
+        <div class="map-pin">📍</div>
+        <span>Vikash Nagar New Delhi</span>
+      </div>
+      <ul class="contact-list">
+        <li><strong>Address</strong><br>Vikash Nagar ,New Delhi 400027</li>
+        <li><strong>Phone</strong><br>+91 7643996877</li>
+        <li><strong>Email</strong><br>hello@gullyrasoi.in</li>
+        <li><strong>Opening Hours</strong><br>Mon–Sun, 12:00 PM – 11:30 PM</li>
+      </ul>
+      <div class="social-icons">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="YouTube">YT</a>
+        <a href="#" aria-label="WhatsApp">WA</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="#home" class="logo footer-logo">
+        <span class="logo-mark"><svg viewBox="0 0 40 40"><path d="M20 4c-2 6-9 9-9 18a9 9 0 0018 0c0-9-7-12-9-18z"/></svg></span>
+        <span class="logo-text">Gully <em>Rasoi</em></span>
+      </a>
+      <p>Authentic Indian Flavours, Served with Tradition.</p>
+    </div>
+    <div>
+      <h5>Explore</h5>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#events">Events</a>
+    </div>
+    <div>
+      <h5>Visit</h5>
+      <a href="#reservation">Reservations</a>
+      <a href="#contact">Contact</a>
+      <a href="#home">12 Falki Lane, Byculla, Mumbai</a>
+    </div>
+    <div>
+      <h5>Stay Close</h5>
+      <div class="social-icons">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="YouTube">YT</a>
+      </div>
+    </div>
+  </div>
+  <p class="footer-bottom">&copy; 2026 Gully Rasoi. All rights reserved.</p>
+</footer>
+
+<button id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24"><path d="M12 5l-7 7h4v7h6v-7h4z"/></svg>
+</button>
+
+<script src="js/data.js"></script>
+<script src="js/animation.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/reservation.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
